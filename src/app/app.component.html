@@ -1,0 +1,16 @@
+<!-- login.component.html -->
+<div class="login-container">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/a/a8/Microsoft_Azure_Logo.svg" alt="Azure Logo" class="azure-logo" />
+  <h2>Secure Login via Azure AD</h2>
+  <p>Access your dashboard securely using your Microsoft identity.</p>
+  <button (click)="login()">Sign in with Microsoft</button>
+</div>
+
+
+<div *ngIf="isAuthenticated" class="user-details">
+  <h3>👤 Welcome, {{ userData.name }}</h3>
+  <p><strong>Email:</strong> {{ userData.email }}</p>
+  <p *ngIf="userData.jobTitle"><strong>Job Title:</strong> {{ userData.jobTitle }}</p>
+  <p *ngIf="userData.officeLocation"><strong>Office:</strong> {{ userData.officeLocation }}</p>
+  <button (click)="logout()">Logout</button>
+</div>
